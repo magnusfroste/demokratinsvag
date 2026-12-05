@@ -18,25 +18,25 @@ function ok(villkor, text) { kontroller += 1; if (!villkor) fel.push(text); }
 
 /* ---- oberoende faktatabell: händelse -> rätt fack (0..4) ---- */
 const FACIT = {
-  'Berlinmuren byggs och delar staden.': 2,                                   // 1961
-  'Kubakrisen: världen är nära ett kärnvapenkrig.': 2,                        // 1962
-  'Warszawapakten bildas av Sovjetunionen och Östeuropa.': 1,                 // 1955
-  'Koreakriget rasar mellan Nordkorea och Sydkorea.': 1,                      // 1950-53
-  'Sovjetunionen upplöses och kalla kriget tar slut.': 4,                     // 1991
-  'Berlinblockaden: flygplan förser Västberlin med mat.': 0,                  // 1948-49
-  'Ungernrevolten krossas av sovjetiska trupper.': 1,                         // 1956
-  'Pragvåren: reformer i Tjeckoslovakien stoppas av Warszawapakten.': 2,      // 1968
-  'Sovjetunionen invaderar Afghanistan.': 3,                                  // 1979
-  'Gorbatjov blir ledare för Sovjetunionen.': 4                               // 1985
+  'Riksdagen beslutar att kvinnor och män ska ha allmän och lika rösträtt.': 0,  // 1919
+  'Första valet där kvinnor får rösta.': 1,                                     // 1921
+  'Saltsjöbadsavtalet sluts mellan fackföreningar och arbetsgivare.': 2,        // 1938
+  'Allmänt barnbidrag införs i Sverige.': 3,                                    // 1948
+  'Den allmänna sjukförsäkringen införs.': 4,                                   // 1955
+  'Män får allmän rösträtt till andra kammaren.': 0,                            // 1909
+  'Hjalmar Branting blir Sveriges första socialdemokratiska statsminister.': 1, // 1920
+  'Krisuppgörelsen gör att arbetslösa får hjälp och bönderna stöd.': 2,         // 1933
+  'Riksdagen beslutar om den allmänna tilläggspensionen, ATP.': 4,              // 1959
+  'Grundskolan införs och ersätter folkskola och realskola.': 4                 // 1962
 };
 
 /* ---- oberoende facit för nivå 3: rätt svar i appens alt-lista ---- */
 const FACIT3 = {
-  'Vad hände med Östtyskland och Västtyskland 1990?': 'De återförenades till ett Tyskland',
-  'Vilka länder blev medlemmar i EU år 2004?': 'Polen, Tjeckien och Ungern med flera',
-  'Vad kännetecknade krigen i Jugoslavien på 1990-talet?': 'Etniska konflikter och folkmord',
-  'Vad gjorde Nato efter kalla kriget?': 'Utvidgades österut och ingrep i Kosovo',
-  'Vad hände 2014 som påminde om kalla kriget?': 'Ryssland annekterade Krim'
+  'Vad innebar rösträttsbeslutet 1919 för kvinnor?': 'De fick rösta och kandidera i riksdagsval',
+  'Vad menades med folkhemmet?': 'Att samhället skulle ta ansvar för allas trygghet',
+  'Varför var Saltsjöbadsavtalet viktigt?': 'Fack och arbetsgivare förhandlade i stället för att strejka',
+  'Vad gav ATP människor?': 'En pension som följde lönerna',
+  'Vilken rörelse drev kampen för kvinnlig rösträtt?': 'Kvinnorörelsen, bland annat LKPR'
 };
 
 ok(D.nivaer.length === 3, 'appen ska ha tre nivåer');
@@ -117,7 +117,7 @@ const html = fs.readFileSync(path.join(rot, 'public/index.html'), 'utf8');
 ok(html.indexOf('ljud/lines.js') < html.indexOf('ljud/rosten.js'), 'lines.js laddas före rosten.js');
 
 /* ---- Lgr22-citatet ordagrant ---- */
-const LGR = 'Kalla krigets konflikter samt nya maktförhållanden och utmaningar i världen efter det kalla krigets slut.';
+const LGR = 'Demokratiseringen i Sverige och framväxten av välfärdssamhället. Bildandet av politiska partier, nya folkrörelser, till exempel kvinnorörelsen, och kampen för allmän rösträtt för kvinnor och män.';
 ok(html.indexOf(LGR) !== -1, 'Lgr22-citatet står ordagrant i index.html');
 
 console.log('kontroller:', kontroller, 'fel:', fel.length, 'röstrepliker:', meningar.length, 'mp3-nycklar:', Object.keys(lines).length);

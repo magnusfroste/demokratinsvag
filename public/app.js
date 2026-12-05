@@ -78,247 +78,149 @@ function ritaScen(w, h, bil) {
   const f = kortRam(w, h);
   const s = f.s, cx = f.cx, cy = f.cy;
   const ink = farg('--ink', '#2C2A26');
-  const rod = '#B3352C', bla = '#2B5D8C', guld = farg('--guld', '#E8B94A');
+  const rod = '#B3352C', bla = '#2B5D8C', guld = farg('--guld', '#E8B94A'), gron = '#2E7D4F';
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 
-  if (bil === 'mur') {
-    /* Berlinmuren: tegelrad med taggtråd och två strålkastare */
-    ctx.fillStyle = '#C8BFB2';
-    const bw = 1.5 * s, bh = 0.72 * s, rader = 7, kol = 11;
-    for (let r = 0; r < rader; r += 1) {
-      const off = (r % 2) ? bw * 0.5 : 0;
-      for (let c = -1; c < kol; c += 1) {
-        ctx.fillStyle = (r + c) % 3 ? '#CFC6B9' : '#C2B8A9';
-        ctx.fillRect(cx - (kol * bw) / 2 + c * bw + off, cy - (rader * bh) / 2 + r * bh, bw - 2, bh - 2);
-      }
-    }
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.08;
-    ctx.beginPath(); ctx.moveTo(cx - 5.6 * s, cy - 3.2 * s); ctx.lineTo(cx + 5.6 * s, cy - 3.2 * s); ctx.stroke();
-    for (let i = -5; i <= 5; i += 1) {
-      ctx.beginPath(); ctx.moveTo(cx + i * s, cy - 3.9 * s); ctx.lineTo(cx + i * s + 0.6 * s, cy - 2.5 * s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx + i * s + 0.6 * s, cy - 3.9 * s); ctx.lineTo(cx + i * s, cy - 2.5 * s); ctx.stroke();
-    }
-    ctx.fillStyle = 'rgba(232,185,74,.35)';
-    [[-1, -1], [1, 1]].forEach(function (d) {
-      ctx.beginPath();
-      ctx.moveTo(cx + d[0] * 4.2 * s, cy - 4.4 * s);
-      ctx.lineTo(cx + d[0] * 7.4 * s, cy - 6.6 * s);
-      ctx.lineTo(cx + d[0] * 7.4 * s, cy - 1.8 * s);
-      ctx.closePath(); ctx.fill();
-    });
-  } else if (bil === 'raket') {
-    /* Kubakrisen: raket och ö med avståndsbåge */
-    ctx.fillStyle = '#3E7A6B';
-    ctx.beginPath(); ctx.ellipse(cx + 3.6 * s, cy + 2.4 * s, 3.1 * s, 1.5 * s, -0.15, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#2C5B50'; ctx.lineWidth = s * 0.12; ctx.stroke();
-    ctx.save(); ctx.translate(cx - 1.6 * s, cy - 0.4 * s); ctx.rotate(-0.6);
-    ctx.fillStyle = '#D8D2C6';
-    ctx.beginPath(); ctx.roundRect(-0.9 * s, -2.2 * s, 1.8 * s, 5.4 * s, 0.8 * s); ctx.fill();
-    ctx.fillStyle = rod;
-    ctx.beginPath(); ctx.moveTo(-0.9 * s, -2.2 * s); ctx.lineTo(0, -4.4 * s); ctx.lineTo(0.9 * s, -2.2 * s); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#8C8578';
-    ctx.beginPath(); ctx.moveTo(-0.9 * s, 1.4 * s); ctx.lineTo(-2.2 * s, 3.2 * s); ctx.lineTo(-0.9 * s, 3.0 * s); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(0.9 * s, 1.4 * s); ctx.lineTo(2.2 * s, 3.2 * s); ctx.lineTo(0.9 * s, 3.0 * s); ctx.closePath(); ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = rod; ctx.lineWidth = s * 0.16; ctx.setLineDash([s * 0.5, s * 0.4]);
-    ctx.beginPath(); ctx.moveTo(cx + 0.6 * s, cy - 3.4 * s);
-    ctx.quadraticCurveTo(cx + 5.4 * s, cy - 4.6 * s, cx + 4.4 * s, cy + 0.6 * s); ctx.stroke();
-    ctx.setLineDash([]);
-  } else if (bil === 'skold') {
-    /* två block: röd stjärna och blå sköld, med streckad gräns emellan */
-    function sköld(x, fyll, tecken) {
-      ctx.fillStyle = fyll;
-      ctx.beginPath();
-      ctx.moveTo(x - 2.4 * s, cy - 3 * s);
-      ctx.lineTo(x + 2.4 * s, cy - 3 * s);
-      ctx.lineTo(x + 2.4 * s, cy + 0.6 * s);
-      ctx.quadraticCurveTo(x, cy + 4.2 * s, x - 2.4 * s, cy + 0.6 * s);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fff';
-      if (tecken === 'stjarna') {
-        ctx.beginPath();
-        for (let i = 0; i < 10; i += 1) {
-          const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.55 * s : 1.35 * s;
-          ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, cy - 0.8 * s + Math.sin(a) * rr);
-        }
-        ctx.closePath(); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.arc(x, cy - 0.9 * s, 1.1 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(x - 0.28 * s, cy + 0.1 * s, 0.56 * s, 1.6 * s);
-      }
-    }
-    sköld(cx - 2.7 * s, rod, 'stjarna');
-    sköld(cx + 2.7 * s, bla, 'kors');
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.14; ctx.setLineDash([s * 0.35, s * 0.35]);
-    ctx.beginPath(); ctx.moveTo(cx, cy - 3.6 * s); ctx.lineTo(cx, cy + 4.0 * s); ctx.stroke();
-    ctx.setLineDash([]);
-  } else if (bil === 'karta') {
-    /* Europa-karta med järnridån: mörka östblock, ljusa väst */
-    ctx.fillStyle = '#E7E0D2';
-    ctx.beginPath(); ctx.ellipse(cx - 1.2 * s, cy, 6.2 * s, 4.2 * s, 0.1, 0, Math.PI * 2); ctx.fill();
+  function person(x, y, skala, fargKropp) {
+    ctx.fillStyle = fargKropp;
+    ctx.beginPath(); ctx.arc(x, y - 1.5 * s * skala, 0.85 * s * skala, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x - 0.95 * s * skala, y - 0.5 * s * skala, 1.9 * s * skala, 2.8 * s * skala, s * 0.4 * skala); ctx.fill();
+  }
+
+  if (bil === 'val' || bil === 'urna') {
+    /* valurnan: låda med springa, en valsedel på väg ner */
+    ctx.fillStyle = '#C9B79B';
+    ctx.beginPath(); ctx.roundRect(cx - 3.6 * s, cy - 1.4 * s, 7.2 * s, 5.0 * s, s * 0.4); ctx.fill();
+    ctx.strokeStyle = '#A08B6C'; ctx.lineWidth = s * 0.14; ctx.stroke();
+    ctx.fillStyle = '#8A7454';
+    ctx.beginPath(); ctx.roundRect(cx - 2.4 * s, cy - 1.8 * s, 4.8 * s, 0.7 * s, s * 0.2); ctx.fill();
+    ctx.save(); ctx.translate(cx + 0.6 * s, cy - 3.6 * s); ctx.rotate(-0.18);
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(-1.9 * s, -1.4 * s, 3.8 * s, 2.8 * s, s * 0.15); ctx.fill();
     ctx.strokeStyle = '#CFC5B3'; ctx.lineWidth = s * 0.1; ctx.stroke();
-    ctx.fillStyle = '#DCCFC0';
-    ctx.beginPath();
-    ctx.moveTo(cx + 0.4 * s, cy - 4.1 * s);
-    ctx.quadraticCurveTo(cx + 5.4 * s, cy - 3.4 * s, cx + 5.6 * s, cy + 0.4 * s);
-    ctx.quadraticCurveTo(cx + 4.6 * s, cy + 3.6 * s, cx + 1.2 * s, cy + 3.4 * s);
-    ctx.quadraticCurveTo(cx + 0.2 * s, cy, cx + 0.4 * s, cy - 4.1 * s);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.13; ctx.setLineDash([s * 0.45, s * 0.3]);
-    ctx.beginPath(); ctx.moveTo(cx + 0.3 * s, cy - 4.4 * s);
-    ctx.quadraticCurveTo(cx - 0.4 * s, cy, cx + 0.9 * s, cy + 3.6 * s); ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.strokeStyle = gron; ctx.lineWidth = s * 0.3;
+    ctx.beginPath(); ctx.moveTo(-1.0 * s, 0.1 * s); ctx.lineTo(-0.2 * s, 0.9 * s); ctx.lineTo(1.3 * s, -0.9 * s); ctx.stroke();
+    ctx.restore();
     ctx.fillStyle = rod;
-    ctx.beginPath(); ctx.arc(cx + 3.2 * s, cy - 1.2 * s, 0.7 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 2.6 * s, cy + 2.4 * s, 0.45 * s, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = bla;
-    ctx.beginPath(); ctx.arc(cx - 2.6 * s, cy - 1.6 * s, 0.7 * s, 0, Math.PI * 2); ctx.fill();
-  } else if (bil === 'flagga') {
-    /* flaggan halad, folkmassa som firar */
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.3;
-    ctx.beginPath(); ctx.moveTo(cx - 1.2 * s, cy - 5 * s); ctx.lineTo(cx - 1.2 * s, cy + 4.4 * s); ctx.stroke();
-    ctx.fillStyle = '#B3352C';
-    ctx.beginPath(); ctx.roundRect(cx - 1.2 * s, cy - 4.4 * s, 4.6 * s, 2.6 * s, s * 0.2); ctx.fill();
-    ctx.fillStyle = '#E8B94A';
-    ctx.beginPath(); ctx.arc(cx + 1.1 * s, cy - 3.1 * s, 0.5 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = ink;
-    for (let i = 0; i < 5; i += 1) {
-      const x = cx - 5.4 * s + i * 1.6 * s;
-      ctx.beginPath(); ctx.arc(x, cy + 2.6 * s + (i % 2) * 0.5 * s, 0.62 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.roundRect(x - 0.62 * s, cy + 3.1 * s + (i % 2) * 0.5 * s, 1.24 * s, 1.6 * s, s * 0.3); ctx.fill();
-    }
-  } else if (bil === 'plan') {
-    /* luftbron: tre flygplan och fallskärmar med lådor */
-    function plan(x, y, skala) {
-      ctx.fillStyle = '#9FB3C6';
-      ctx.beginPath(); ctx.ellipse(x, y, 2.1 * s * skala, 0.55 * s * skala, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#7C93A8';
-      ctx.beginPath(); ctx.moveTo(x - 0.3 * s * skala, y); ctx.lineTo(x + 0.4 * s * skala, y - 1.5 * s * skala);
-      ctx.lineTo(x + 0.9 * s * skala, y - 1.4 * s * skala); ctx.lineTo(x + 0.5 * s * skala, y); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(x - 1.7 * s * skala, y); ctx.lineTo(x - 1.3 * s * skala, y - 0.9 * s * skala);
-      ctx.lineTo(x - 1.0 * s * skala, y); ctx.closePath(); ctx.fill();
-    }
-    plan(cx - 3.4 * s, cy - 3.6 * s, 1);
-    plan(cx + 3.6 * s, cy - 4.2 * s, 0.8);
-    plan(cx + 0.4 * s, cy - 1.4 * s, 0.9);
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.07;
-    [[-2.2, 0.4], [2.4, -0.6]].forEach(function (p) {
-      ctx.beginPath(); ctx.moveTo(cx + p[0] * s, cy + p[1] * s); ctx.lineTo(cx + p[0] * s, cy + p[1] * s + 1.6 * s); ctx.stroke();
-      ctx.fillStyle = guld;
-      ctx.beginPath(); ctx.arc(cx + p[0] * s, cy + p[1] * s, 1.1 * s, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#B08A5A';
-      ctx.beginPath(); ctx.roundRect(cx + p[0] * s - 0.6 * s, cy + p[1] * s + 1.6 * s, 1.2 * s, 1.0 * s, s * 0.15); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 1.2 * s, cy + 2.4 * s, 0.45 * s, 0, Math.PI * 2); ctx.fill();
+  } else if (bil === 'handslag') {
+    /* två armar som möts i ett handslag */
+    ctx.strokeStyle = '#E8C9A8'; ctx.lineWidth = s * 1.1;
+    ctx.beginPath(); ctx.moveTo(cx - 5.6 * s, cy + 1.4 * s); ctx.lineTo(cx - 0.6 * s, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 5.6 * s, cy - 1.4 * s); ctx.lineTo(cx + 0.6 * s, cy); ctx.stroke();
+    ctx.strokeStyle = '#4E6E8E'; ctx.lineWidth = s * 0.9;
+    ctx.beginPath(); ctx.moveTo(cx - 6.4 * s, cy + 1.8 * s); ctx.lineTo(cx - 4.6 * s, cy + 1.4 * s); ctx.stroke();
+    ctx.strokeStyle = '#7A6A52';
+    ctx.beginPath(); ctx.moveTo(cx + 6.4 * s, cy - 1.8 * s); ctx.lineTo(cx + 4.6 * s, cy - 1.4 * s); ctx.stroke();
+    ctx.fillStyle = '#E8C9A8';
+    ctx.beginPath(); ctx.ellipse(cx, cy, 1.3 * s, 1.0 * s, 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#C79C74'; ctx.lineWidth = s * 0.1; ctx.stroke();
+  } else if (bil === 'familj') {
+    /* barnbidrag: två vuxna och ett barn, mynt ovanför */
+    person(cx - 2.2 * s, cy + 0.4 * s, 1.25, '#4E6E8E');
+    person(cx + 2.2 * s, cy + 0.4 * s, 1.25, '#7A6A52');
+    person(cx, cy + 2.2 * s, 0.85, rod);
+    ctx.fillStyle = guld;
+    [[-1.4, -3.0], [0, -3.8], [1.4, -3.0]].forEach(function (p) {
+      ctx.beginPath(); ctx.arc(cx + p[0] * s, cy + p[1] * s, 0.55 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#C99A25'; ctx.lineWidth = s * 0.08; ctx.stroke();
     });
     ctx.fillStyle = '#CFC6B9';
-    ctx.fillRect(cx - 6.4 * s, cy + 3.4 * s, 12.8 * s, 0.9 * s);
-  } else if (bil === 'folk') {
-    /* folkmassa med banderoll */
+    ctx.fillRect(cx - 5.4 * s, cy + 4.2 * s, 10.8 * s, 0.5 * s);
+  } else if (bil === 'vard') {
+    /* sjukförsäkring: vitt kors på röd sköld och ett hjärta */
+    ctx.fillStyle = rod;
+    ctx.beginPath();
+    ctx.moveTo(cx - 2.8 * s, cy - 3.2 * s); ctx.lineTo(cx + 2.8 * s, cy - 3.2 * s);
+    ctx.lineTo(cx + 2.8 * s, cy + 0.4 * s);
+    ctx.quadraticCurveTo(cx, cy + 4.4 * s, cx - 2.8 * s, cy + 0.4 * s);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(cx - 0.55 * s, cy - 2.4 * s, 1.1 * s, 4.0 * s);
+    ctx.fillRect(cx - 2.0 * s, cy - 0.95 * s, 4.0 * s, 1.1 * s);
+  } else if (bil === 'talare') {
+    /* talare vid pulpet, med banderoll bakom */
     ctx.fillStyle = '#B3352C';
-    ctx.beginPath(); ctx.roundRect(cx - 4.4 * s, cy - 3.2 * s, 8.8 * s, 1.9 * s, s * 0.2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx - 4.8 * s, cy - 4.2 * s, 9.6 * s, 1.6 * s, s * 0.2); ctx.fill();
     ctx.fillStyle = '#F3E9D8';
-    ctx.beginPath(); ctx.roundRect(cx - 3.7 * s, cy - 2.8 * s, 2.2 * s, 0.5 * s, s * 0.1); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(cx - 0.9 * s, cy - 2.8 * s, 3.2 * s, 0.5 * s, s * 0.1); ctx.fill();
-    ctx.fillStyle = ink;
-    for (let i = 0; i < 6; i += 1) {
-      const x = cx - 4.8 * s + i * 1.9 * s, y = cy + 1.4 * s + (i % 2) * 0.7 * s;
-      ctx.beginPath(); ctx.arc(x, y, 0.7 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.roundRect(x - 0.8 * s, y + 0.7 * s, 1.6 * s, 2.0 * s, s * 0.3); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx - 3.6 * s, cy - 3.9 * s, 2.4 * s, 0.4 * s, s * 0.1); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx - 0.6 * s, cy - 3.9 * s, 4.0 * s, 0.4 * s, s * 0.1); ctx.fill();
+    person(cx, cy + 0.4 * s, 1.5, '#3A5570');
+    ctx.fillStyle = '#8A7454';
+    ctx.beginPath(); ctx.roundRect(cx - 2.6 * s, cy + 1.4 * s, 5.2 * s, 2.6 * s, s * 0.25); ctx.fill();
+    ctx.strokeStyle = '#6E5B3E'; ctx.lineWidth = s * 0.12; ctx.stroke();
+  } else if (bil === 'sad') {
+    /* krisuppgörelsen: vete och fabrik */
+    ctx.strokeStyle = '#C9A15A'; ctx.lineWidth = s * 0.22;
+    for (let i = 0; i < 3; i += 1) {
+      const x = cx - 3.6 * s + i * 1.0 * s;
+      ctx.beginPath(); ctx.moveTo(x, cy + 3.6 * s); ctx.lineTo(x, cy - 2.0 * s); ctx.stroke();
+      ctx.fillStyle = '#E8C86A';
+      [-1.6, -0.9, -0.2].forEach(function (dy) {
+        ctx.beginPath(); ctx.ellipse(x - 0.35 * s, cy + dy * s, 0.3 * s, 0.5 * s, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + 0.35 * s, cy + dy * s, 0.3 * s, 0.5 * s, 0.5, 0, Math.PI * 2); ctx.fill();
+      });
     }
-  } else if (bil === 'tank') {
-    /* stridsvagn med kanon och band */
-    ctx.fillStyle = '#6E7A5E';
-    ctx.beginPath(); ctx.roundRect(cx - 4.4 * s, cy - 0.2 * s, 8.8 * s, 2.4 * s, s * 0.4); ctx.fill();
-    ctx.fillStyle = '#58644A';
-    ctx.beginPath(); ctx.roundRect(cx - 2.6 * s, cy - 2.6 * s, 4.6 * s, 2.4 * s, s * 0.4); ctx.fill();
-    ctx.strokeStyle = '#58644A'; ctx.lineWidth = s * 0.5;
-    ctx.beginPath(); ctx.moveTo(cx + 1.8 * s, cy - 1.8 * s); ctx.lineTo(cx + 6.2 * s, cy - 2.4 * s); ctx.stroke();
-    ctx.fillStyle = '#3E4636';
-    for (let i = 0; i < 5; i += 1) {
-      ctx.beginPath(); ctx.arc(cx - 3.4 * s + i * 1.7 * s, cy + 2.2 * s, 0.62 * s, 0, Math.PI * 2); ctx.fill();
-    }
+    ctx.fillStyle = '#9AA6B2';
+    ctx.beginPath(); ctx.roundRect(cx + 1.6 * s, cy + 0.4 * s, 4.4 * s, 3.2 * s, s * 0.2); ctx.fill();
+    ctx.fillStyle = '#C8D2DA';
+    for (let i = 0; i < 3; i += 1) ctx.fillRect(cx + 2.0 * s + i * 1.4 * s, cy + 0.9 * s, 0.8 * s, 0.9 * s);
+    ctx.fillStyle = '#7C8794';
+    ctx.beginPath(); ctx.roundRect(cx + 3.2 * s, cy - 1.6 * s, 1.2 * s, 2.0 * s, s * 0.15); ctx.fill();
+  } else if (bil === 'pension') {
+    /* pension: äldre person med mynt och brev */
+    person(cx - 1.2 * s, cy + 0.2 * s, 1.5, '#4E6E8E');
     ctx.fillStyle = '#D8D2C6';
-    ctx.fillRect(cx - 5.6 * s, cy + 2.9 * s, 11.2 * s, 0.5 * s);
-  } else if (bil === 'berg') {
-    /* bergskedja med liten vagn vid foten */
-    ctx.fillStyle = '#B9AE9A';
-    ctx.beginPath(); ctx.moveTo(cx - 6.4 * s, cy + 3.4 * s);
-    ctx.lineTo(cx - 3.4 * s, cy - 2.6 * s); ctx.lineTo(cx - 1.2 * s, cy + 0.6 * s);
-    ctx.lineTo(cx + 1.4 * s, cy - 3.6 * s); ctx.lineTo(cx + 4.2 * s, cy + 0.2 * s);
-    ctx.lineTo(cx + 6.4 * s, cy + 3.4 * s); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 1.2 * s, cy - 2.5 * s, 1.3 * s, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.moveTo(cx + 1.4 * s, cy - 3.6 * s); ctx.lineTo(cx + 2.5 * s, cy - 1.9 * s);
-    ctx.lineTo(cx + 0.4 * s, cy - 1.9 * s); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx - 3.4 * s, cy - 2.6 * s); ctx.lineTo(cx - 2.5 * s, cy - 1.1 * s);
-    ctx.lineTo(cx - 4.3 * s, cy - 1.1 * s); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#6E7A5E';
-    ctx.beginPath(); ctx.roundRect(cx - 5.6 * s, cy + 3.0 * s, 4.2 * s, 1.2 * s, s * 0.25); ctx.fill();
-    ctx.fillStyle = '#3E4636';
-    [-4.9, -3.9, -2.9, -1.9].forEach(function (dx) {
-      ctx.beginPath(); ctx.arc(cx + dx * s, cy + 4.3 * s, 0.35 * s, 0, Math.PI * 2); ctx.fill();
-    });
-  } else if (bil === 'gubbe') {
-    /* Gorbatjov: figur med märket i pannan och öppna händer */
-    ctx.fillStyle = '#4E6E8E';
-    ctx.beginPath(); ctx.roundRect(cx - 1.9 * s, cy - 0.4 * s, 3.8 * s, 4.6 * s, s * 0.6); ctx.fill();
-    ctx.fillStyle = '#E8C9A8';
-    ctx.beginPath(); ctx.arc(cx, cy - 2.4 * s, 1.7 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#B3352C';
-    ctx.beginPath(); ctx.ellipse(cx + 0.5 * s, cy - 3.3 * s, 0.55 * s, 0.35 * s, -0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#E8C9A8';
-    [[-2.2, 0.2], [2.2, 0.2]].forEach(function (p) {
-      ctx.beginPath(); ctx.ellipse(cx + p[0] * s, cy + p[1] * s, 0.6 * s, 0.9 * s, p[0] < 0 ? 0.5 : -0.5, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.08;
-    ctx.beginPath(); ctx.arc(cx, cy - 2.4 * s, 1.7 * s, 0, Math.PI * 2); ctx.stroke();
-  } else if (bil === 'eu') {
-    /* EU: tolv stjärnor i ring på blå skiva */
-    ctx.fillStyle = '#1F3A6E';
-    ctx.beginPath(); ctx.arc(cx, cy, 4.2 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#F2C94C';
-    for (let i = 0; i < 12; i += 1) {
-      const a = i * Math.PI / 6 - Math.PI / 2, x = cx + Math.cos(a) * 3.1 * s, y = cy + Math.sin(a) * 3.1 * s;
-      ctx.beginPath();
-      for (let k = 0; k < 10; k += 1) {
-        const b = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.22 * s : 0.55 * s;
-        ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(b) * rr, y + Math.sin(b) * rr);
-      }
-      ctx.closePath(); ctx.fill();
-    }
-  } else if (bil === 'kris') {
-    /* Jugoslavien: splittrad karta med eld */
-    ctx.fillStyle = '#D9CDBA';
-    ctx.beginPath();
-    ctx.moveTo(cx - 5 * s, cy - 2 * s); ctx.lineTo(cx - 1 * s, cy - 3.4 * s);
-    ctx.lineTo(cx + 3.4 * s, cy - 2.2 * s); ctx.lineTo(cx + 5.2 * s, cy + 1 * s);
-    ctx.lineTo(cx + 1.4 * s, cy + 3.6 * s); ctx.lineTo(cx - 3 * s, cy + 2.6 * s);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#B9AA92'; ctx.lineWidth = s * 0.1; ctx.stroke();
-    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.12;
-    ctx.beginPath(); ctx.moveTo(cx - 2.6 * s, cy - 2.6 * s); ctx.lineTo(cx - 0.4 * s, cy + 0.6 * s);
-    ctx.lineTo(cx + 2.6 * s, cy - 1.4 * s); ctx.stroke();
-    ctx.fillStyle = '#D0662B';
-    ctx.beginPath();
-    ctx.moveTo(cx + 0.2 * s, cy + 3.2 * s);
-    ctx.quadraticCurveTo(cx - 1.2 * s, cy + 0.8 * s, cx + 0.3 * s, cy - 0.6 * s);
-    ctx.quadraticCurveTo(cx + 0.1 * s, cy + 0.8 * s, cx + 1.3 * s, cy + 1.2 * s);
-    ctx.quadraticCurveTo(cx + 2.2 * s, cy + 2.6 * s, cx + 0.2 * s, cy + 3.2 * s);
-    ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx + 1.4 * s, cy - 0.6 * s, 4.0 * s, 2.6 * s, s * 0.15); ctx.fill();
+    ctx.strokeStyle = '#CFC5B3'; ctx.lineWidth = s * 0.1; ctx.stroke();
     ctx.fillStyle = guld;
-    ctx.beginPath(); ctx.arc(cx + 0.4 * s, cy + 1.6 * s, 0.4 * s, 0, Math.PI * 2); ctx.fill();
-  } else if (bil === 'krim') {
-    /* Krim: halvö i Svarta havet med markering */
-    ctx.fillStyle = '#7FA6C4';
-    ctx.beginPath(); ctx.ellipse(cx, cy, 6.6 * s, 4.0 * s, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#D9CDBA';
-    ctx.beginPath(); ctx.ellipse(cx - 4.4 * s, cy - 2.6 * s, 2.6 * s, 1.8 * s, -0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx + 0.4 * s, cy - 0.2 * s);
-    ctx.quadraticCurveTo(cx + 3.6 * s, cy - 1.8 * s, cx + 5.4 * s, cy + 0.2 * s);
-    ctx.quadraticCurveTo(cx + 3.4 * s, cy + 1.8 * s, cx + 0.2 * s, cy + 1.4 * s);
-    ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 3.4 * s, cy + 3.2 * s, 0.75 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#C99A25'; ctx.lineWidth = s * 0.08; ctx.stroke();
+  } else if (bil === 'skola') {
+    /* grundskolan: skolhus med flagga */
+    ctx.fillStyle = '#E6D6BC';
+    ctx.beginPath(); ctx.roundRect(cx - 4.6 * s, cy - 1.2 * s, 9.2 * s, 4.8 * s, s * 0.25); ctx.fill();
+    ctx.strokeStyle = '#C2AE8E'; ctx.lineWidth = s * 0.12; ctx.stroke();
     ctx.fillStyle = '#B3352C';
-    ctx.beginPath(); ctx.arc(cx + 2.9 * s, cy + 0.1 * s, 0.8 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(cx + 2.9 * s, cy + 0.1 * s, 0.32 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx - 5.2 * s, cy - 1.2 * s); ctx.lineTo(cx, cy - 4.2 * s); ctx.lineTo(cx + 5.2 * s, cy - 1.2 * s); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8A7454';
+    ctx.beginPath(); ctx.roundRect(cx - 0.9 * s, cy + 1.4 * s, 1.8 * s, 2.2 * s, s * 0.2); ctx.fill();
+    ctx.fillStyle = '#BFD3E0';
+    [[-3.2, 0.2], [2.4, 0.2]].forEach(function (p) {
+      ctx.beginPath(); ctx.roundRect(cx + p[0] * s, cy + p[1] * s, 1.4 * s, 1.2 * s, s * 0.15); ctx.fill();
+    });
+    ctx.strokeStyle = '#7C8794'; ctx.lineWidth = s * 0.12;
+    ctx.beginPath(); ctx.moveTo(cx, cy - 4.2 * s); ctx.lineTo(cx, cy - 6.0 * s); ctx.stroke();
+    ctx.fillStyle = '#2B5D8C';
+    ctx.beginPath(); ctx.roundRect(cx, cy - 6.0 * s, 2.0 * s, 1.2 * s, s * 0.1); ctx.fill();
+  } else if (bil === 'hem') {
+    /* folkhemmet: hus med hjärta i fönstret */
+    ctx.fillStyle = '#E6D6BC';
+    ctx.beginPath(); ctx.roundRect(cx - 3.8 * s, cy - 0.4 * s, 7.6 * s, 4.4 * s, s * 0.25); ctx.fill();
+    ctx.strokeStyle = '#C2AE8E'; ctx.lineWidth = s * 0.12; ctx.stroke();
+    ctx.fillStyle = '#8A7454';
+    ctx.beginPath(); ctx.moveTo(cx - 4.6 * s, cy - 0.4 * s); ctx.lineTo(cx, cy - 4.4 * s); ctx.lineTo(cx + 4.6 * s, cy - 0.4 * s); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = rod;
+    const hx = cx, hy = cy + 1.6 * s;
+    ctx.beginPath();
+    ctx.moveTo(hx, hy + 0.9 * s);
+    ctx.bezierCurveTo(hx - 1.5 * s, hy - 0.1 * s, hx - 0.9 * s, hy - 1.5 * s, hx, hy - 0.6 * s);
+    ctx.bezierCurveTo(hx + 0.9 * s, hy - 1.5 * s, hx + 1.5 * s, hy - 0.1 * s, hx, hy + 0.9 * s);
+    ctx.fill();
+  } else if (bil === 'folk') {
+    /* kvinnorörelsen: folkmassa med banderoll */
+    ctx.fillStyle = '#B3352C';
+    ctx.beginPath(); ctx.roundRect(cx - 4.4 * s, cy - 3.4 * s, 8.8 * s, 1.9 * s, s * 0.2); ctx.fill();
+    ctx.fillStyle = '#F3E9D8';
+    ctx.beginPath(); ctx.roundRect(cx - 3.7 * s, cy - 3.0 * s, 2.2 * s, 0.5 * s, s * 0.1); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx - 0.9 * s, cy - 3.0 * s, 3.2 * s, 0.5 * s, s * 0.1); ctx.fill();
+    for (let i = 0; i < 6; i += 1) {
+      person(cx - 4.6 * s + i * 1.9 * s, cy + 2.2 * s + (i % 2) * 0.7 * s, 0.85, i % 2 ? '#4E6E8E' : '#7A6A52');
+    }
   }
 }
 
