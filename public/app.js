@@ -10,7 +10,6 @@ const S = {
   klar: false, ljud: true, samling: 0
 };
 let ACC = [];
-let nastaTimer = null;
 
 function tala(text) {
   if (!S.ljud || !text) return;
@@ -282,8 +281,7 @@ function byggSvar() {
 function startaBild(tyst) {
   S.klar = false;
   S.fel = 0;
-  clearTimeout(nastaTimer);
-  nastaTimer = null;
+  $('#nastarad').hidden = true;
   const u = uppgift();
   $('#fragText').textContent = D.fraga(u, niva());
   $('#svarText').textContent = '';
@@ -327,7 +325,7 @@ function svara(idx) {
     tala(txt);
     skicka('round_done', Math.round((S.samling / (D.nivaer.length * D.FIGURER)) * 100));
     visaPrickar();
-    stegaVidare(1500);
+    visaNasta();
     return;
   }
   S.fel += 1;
@@ -351,16 +349,20 @@ function svara(idx) {
     b.disabled = true;
     if (a.ratt) b.classList.add('pulse');
   });
-  stegaVidare(1800);
+  visaNasta();
 }
 
-function stegaVidare(extra) {
-  nastaTimer = setTimeout(function () {
-    if ($('#spel').hidden || !S.klar) return;
-    S.i += 1;
-    if (S.i >= niva().uppgifter.length) return klartNiva();
-    startaBild();
-  }, extra);
+/* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  $('#nasta').scrollIntoView({ block: 'nearest' });
+}
+
+function stegaVidare() {
+  if ($('#spel').hidden || !S.klar) return;
+  S.i += 1;
+  if (S.i >= niva().uppgifter.length) return klartNiva();
+  startaBild();
 }
 
 function klartNiva() {
@@ -394,6 +396,7 @@ function init() {
   $('#startkotte').innerHTML = kotten('glad');
 
   $('#spela').addEventListener('click', starta);
+  $('#nasta').addEventListener('click', stegaVidare);
 
   $('#nivaKnapp').addEventListener('click', function () {
     startaNiva((S.niva + 1) % D.nivaer.length, true);
